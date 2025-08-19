@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+  <title>Cetak Struk</title>
+  <link rel="icon" href="dist/img/AdminLTELogo.png">
+  <style>
+    /* RESET dan POSISI TENGAH */
+    * {
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      width: 58mm;
+      margin: 0 auto;
+      background: white;
+    }
+
+    @media print {
+      body {
+        margin: 0 auto;
+        width: 58mm;
+      }
+
+      #invoice-POS {
+        margin: 0 auto;
+        width: 58mm;
+        page-break-after: always;
+      }
+    }
+
+    #invoice-POS {
+      box-shadow: 0 0 1in -0.25in rgba(0, 0, 0, 0.5);
+      padding: 0.5mm;
+      width: 58mm;
+      background: #FFF;
+      overflow: hidden;
+    }
+
+    #invoice-POS h1 {
+      font-size: 1.5em;
+      color: #222;
+    }
+
+    #invoice-POS h2 {
+      font-size: .9em;
+    }
+
+    #invoice-POS h3 {
+      font-size: 1.2em;
+      font-weight: 300;
+      line-height: 2em;
+    }
+
+    #invoice-POS p {
+      font-size: .7em;
+      color: black;
+      font-weight: 550;
+      line-height: 1.2em;
+    }
+
+    #invoice-POS #top,
+    #invoice-POS #mid,
+    #invoice-POS #bot {
+      border-bottom: 1px solid #EEE;
+    }
+
+    #invoice-POS #top {
+      min-height: 100px;
+    }
+
+    #invoice-POS #mid {
+      min-height: 80px;
+    }
+
+    #invoice-POS #bot {
+      min-height: 50px;
+    }
+
+    #invoice-POS table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    #invoice-POS .tabletitle {
+      font-size: .6em;
+      background: #EEE;
+    }
+
+    #invoice-POS .service {
+      border-bottom: 1px solid #EEE;
+    }
+
+    #invoice-POS .item {
+      width: 24mm;
+    }
+
+    #invoice-POS .itemtext {
+      font-size: .6em;
+      margin: 0px;
+    }
+
+    .textR {
+      text-align: right;
+    }
+
+    @media print {
+    body, html {
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+    }
+
+    #invoice-POS {
+        width: 58mm !important;
+        margin: 0 auto !important;
+    }
+    }
+
+  </style>
+
+</head>
+
+<body>
+  <div id="invoice-POS">
+    <div style="text-align: center; margin-top:10px;">
+      <label style="font-size:small; font-weight:bold;">SHADOWBITES</label>
+    </div>
+    <div class="mb-1" style="text-align: center; margin-top:-5px;">
+      <label style="font-size:x-small;font-weight:700;">Tanggal:&nbsp;{{ $tanggalStruk }}</label>
+    </div>
+    <div class="mb-1" style="margin-top:5px;">
+      <label style="font-size:x-small;font-weight:700;">No Bill:&nbsp;{{ $nomorCetakStruk }}</label>
+    </div>
+
+    <div id="bot">
+      <div id="table">
+        <table>
+          <tr class="tabletitle">
+            <td class="item"><h2>ITEM</h2></td>
+            <td class="Hours"><h2>QTY</h2></td>
+            <td class="Rate"><h2>HRG</h2></td>
+            <td class="Rate" style="text-align:center;"><h2>TOT</h2></td>
+          </tr>
+
+          @foreach($data as $dt)
+          <tr class="service">
+            <td class="tableitem"><p class="itemtext">{{ $dt->namaProduct }}</p></td>
+            <td class="tableitem"><p class="itemtext">{{ number_format($dt->qtyReceipt) }}</p></td>
+            <td class="tableitem textR"><p class="itemtext">{{ number_format($dt->hargaJual, 0, ',', '.') }}</p></td>
+            <td class="tableitem textR"><p class="itemtext">{{ number_format($dt->subTotal, 0, ',', '.') }}</p></td>
+          </tr>
+          @endforeach
+
+          <tr class="tabletitle">
+            <td></td>
+            <td class="Rate"><h2>Total</h2></td>
+            <td></td>
+            <td class="payment textR"><h2>{{ number_format((int)$totAll, 0, ',', '.') }}</h2></td>
+          </tr>
+          <tr class="service">
+            <td class="tableitem"><p class="itemtext">Voucher</p></td>
+            <td></td>
+            <td></td>
+            <td class="tableitem textR"><p class="itemtext">{{ $kodeVoucher }}</p></td>
+          </tr>
+          <tr class="service">
+            <td class="tableitem"><p class="itemtext">Diskon</p></td>
+            <td></td>
+            <td></td>
+            <td class="tableitem textR"><p class="itemtext">{{ number_format((int)$totalDiskon, 0, ',', '.') }}</p></td>
+          </tr>
+          <tr class="service">
+            <td class="tableitem"><p class="itemtext">Dibayar</p></td>
+            <td></td>
+            <td></td>
+            <td class="tableitem textR"><p class="itemtext">{{ number_format((int)$rpBayar, 0, ',', '.') }}</p></td>
+          </tr>
+          <tr class="service">
+            <td class="tableitem"><p class="itemtext">CASH</p></td>
+            <td></td>
+            <td></td>
+            <td class="tableitem textR"><p class="itemtext">{{ number_format((int)$rpCash, 0, ',', '.') }}</p></td>
+          </tr>
+          <tr class="service">
+            <td class="tableitem"><p class="itemtext">Kembali</p></td>
+            <td></td>
+            <td></td>
+            <td class="tableitem textR"><p class="itemtext">{{ number_format((int)$kembalian, 0, ',', '.') }}</p></td>
+          </tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.print();
+  </script>
+</body>
+</html>

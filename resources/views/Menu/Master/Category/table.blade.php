@@ -1,0 +1,12 @@
+<table id="tableCategory" class="table table-bordered table-hover">
+    <thead>
+    <tr>
+      <th style="width: 1px; text-align:right;">No</th>
+      <th>Nama Kategori</th>
+      <th>Singkatan Kategori</th>
+      <th>Aksi</th>
+    </tr>
+    </thead>
+    <tbody>
+    </tbody>
+</table>
